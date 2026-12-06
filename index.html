@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071327">
+  <meta name="description" content="Clean noisy video audio without reducing picture quality.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <title>ClearVox — Local Audio Enhancement</title>
+</head>
+<body>
+  <div class="app-shell">
+    
+
+    <main class="main-content">
+      <header class="topbar">
+        
+        <a class="brand" href="/">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div><strong>ClearVox</strong><small>Audio Restoration Studio</small></div>
+        </a>
+        <div class="top-actions">
+          <span class="status-pill"><i></i> Ready</span>
+          <button class="icon-button" id="themeToggle" aria-label="Toggle theme">◐</button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <span class="eyebrow">Local audio cleanup</span>
+        <h1>Make every voice <em>clear.</em></h1>
+        <p>Remove wind, hiss and background noise, lift quiet speech, and keep your original video quality untouched.</p>
+        <div class="feature-row">
+          <span>✓ No account</span><span>✓ 90 sec · 64 MiB max</span><span>✓ Video stream preserved</span>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <article class="card upload-card">
+          <div class="card-heading">
+            <div><span class="step-number">01</span><h2>Select video</h2></div>
+            <span class="limit-label">Max 1:30</span>
+          </div>
+
+          <label class="drop-zone" id="dropZone" for="fileInput">
+            <input id="fileInput" type="file" accept="video/mp4,video/quicktime,video/x-m4v,video/webm,video/x-matroska,video/avi" hidden>
+            <div class="upload-orb"><span>↑</span></div>
+            <strong>Choose a video</strong>
+            <p>Tap to browse your Photos or drag a file here</p>
+            <small>MP4 · MOV · M4V · MKV · WEBM · AVI</small>
+          </label>
+
+          <div class="selected-file hidden" id="selectedFile">
+            <div class="file-thumb"><video id="filePreview" muted playsinline></video><span>▶</span></div>
+            <div class="file-meta"><strong id="fileName"></strong><small id="fileDetails"></small></div>
+            <button class="icon-button danger-text" id="removeFile" aria-label="Remove file">×</button>
+          </div>
+
+          <div class="form-section">
+            <div class="section-label"><span class="step-number">02</span><h2>Enhancement mode</h2></div>
+            <div class="preset-grid" id="presetGrid">
+              <label class="choice-card active"><input type="radio" name="preset" value="auto" checked><b>✦</b><strong>Auto Enhance</strong><small>Best for most videos</small></label>
+              <label class="choice-card"><input type="radio" name="preset" value="voice"><b>◉</b><strong>Voice Focus</strong><small>Lift and clarify speech</small></label>
+              <label class="choice-card"><input type="radio" name="preset" value="strong"><b>≋</b><strong>Strong Cleanup</strong><small>Wind and heavy noise</small></label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-label"><span class="step-number">03</span><h2>Download format</h2></div>
+            <div class="segmented" id="outputMode">
+              <label><input type="radio" name="output" value="video"><span>Video</span></label>
+              <label><input type="radio" name="output" value="audio"><span>Audio</span></label>
+              <label><input type="radio" name="output" value="both" checked><span>Both</span></label>
+            </div>
+          </div>
+
+          <label class="consent-row">
+            <input type="checkbox" id="consent">
+            <span class="custom-check">✓</span>
+            <span>Process this file on this computer.</span>
+          </label>
+
+          <button class="primary-button" id="enhanceButton" disabled>
+            <span>Enhance Now</span><b>→</b>
+          </button>
+          <p class="inline-error hidden" id="formError"></p>
+        </article>
+
+        <aside class="info-column">
+          <article class="card processing-card hidden" id="processingCard">
+            <div class="card-heading"><div><span class="step-number">04</span><h2>Processing</h2></div></div>
+            
+            <div class="processing-state"><div class="pulse-ring"><span>♫</span></div><div><strong id="processingStep">Cleaning audio…</strong><small id="processingHint">Keep this page open while FFmpeg runs.</small></div></div>
+          </article>
+
+          <article class="card result-card hidden" id="resultCard">
+            <div class="success-icon">✓</div>
+            <span class="eyebrow success">Enhancement complete</span>
+            <h2>Your audio is ready.</h2>
+            <p>Play the result or save a copy to your device.</p>
+
+            <div class="comparison-box hidden" id="comparisonBox">
+              <div class="comparison-toggle"><button class="active" data-source="before">Before</button><button data-source="after">After</button></div>
+              <audio id="comparisonPlayer" controls preload="metadata"></audio>
+            </div>
+
+            <div class="video-result hidden" id="videoResult"><video id="processedVideo" controls playsinline></video></div>
+            <div class="download-list" id="downloadList"></div>
+            <button class="secondary-button" id="newVideoButton">Enhance another video</button>
+          </article>
+
+          <article class="card how-card" id="howCard">
+            <div class="card-heading"><h2>What ClearVox fixes</h2><span class="spark">✦</span></div>
+            <div class="fix-list">
+              <div><span>≈</span><div><strong>Wind & rumble</strong><small>Reduces low-frequency air and handling noise.</small></div></div>
+              <div><span>⌁</span><div><strong>Hiss & background noise</strong><small>Cleans fans, air conditioning and steady noise.</small></div></div>
+              <div><span>◖</span><div><strong>Quiet speech</strong><small>Balances volume and improves intelligibility.</small></div></div>
+              <div><span>◇</span><div><strong>Original picture quality</strong><small>The video track is copied, not re-encoded.</small></div></div>
+            </div>
+          </article>
+        </aside>
+      </section>
+      <footer>ClearVox processes only the video you explicitly choose. No cloud storage.</footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
